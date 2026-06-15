@@ -1,0 +1,67 @@
+# 服务配置
+server:
+  port: 9999
+
+spring:
+  application:
+    name: eduquest-backend
+  
+  # MySQL 数据库配置
+  datasource:
+    url: jdbc:mysql://localhost:3306/eduquest?useUnicode=true&characterEncoding=utf8&useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true
+    username: root
+    password: 558132
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    hikari:
+      maximum-pool-size: 20
+      minimum-idle: 5
+      connection-timeout: 30000
+  
+  # JPA 配置
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQLDialect
+        format_sql: true
+  
+  # Redis 配置
+  data:
+    redis:
+      host: localhost
+      port: 6379
+      database: 0
+      timeout: 3000ms
+      lettuce:
+        pool:
+          max-active: 8
+          max-idle: 8
+          min-idle: 0
+          max-wait: -1ms
+    mongodb:
+      uri: mongodb://localhost:27017/eduquest
+      auto-index-creation: true
+
+# JWT 配置
+jwt:
+  secret: your-256-bit-secret-key-here-make-it-long-enough
+  expiration: 86400000  # 24 hours in milliseconds
+
+# 讯飞 AI 配置（星辰Agent平台）
+xunfei:
+  ai:
+    app-id: 16b6a22d
+    api-key: 77d9f8f231b1c600e71ff404f74a0ef7
+    api-secret: ODZmZGYyYmMyYTFmYzdkODY4ZTliYWQ0
+    base-url: https://xingchen-api.xf-yun.com/workflow/v1/chat/completions
+    flowId: 7469657644657647616
+    max-tokens: 4096
+    temperature: 0.7
+
+# 日志配置
+logging:
+  level:
+    com.eduquest: DEBUG
+    org.springframework.security: DEBUG
